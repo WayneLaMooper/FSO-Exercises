@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import axios from 'axios'
+import servicePersons from './services/persons'
 
 const Header = ({text}) => <h2>{text}</h2>
 
@@ -20,10 +20,11 @@ const Form = ({persons, setPersons}) => {
       alert(`${newName} is already added to phonebook`)
     }
     else {
-      axios
-        .post('http://localhost:3001/persons', { name: newName, number: newNumber})
+      const newPerson = { name: newName, number: newNumber}
+      servicePersons
+        .create(newPerson)
         .then(response => {
-          setPersons(persons.concat(response.data))
+          setPersons(persons.concat(response))
           setNewName('')
           setNewNumber('')
         })
@@ -63,10 +64,10 @@ const App = () => {
   const [newFilter, setNewFilter] = useState('')
 
   useEffect(() => {
-    axios
-      .get('http://localhost:3001/persons')
+    servicePersons
+      .getAll()
       .then(response => {
-        setPersons(response.data)
+        setPersons(response)
       })
   }, [])
 

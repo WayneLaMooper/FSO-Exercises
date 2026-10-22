@@ -24,6 +24,11 @@
       "name": "Mooper Cat",
       "number": "123-456-789",
       "id": "dGtkB1--5Ag"
+    },
+    {
+      "name": "test wow",
+      "number": "132-423-523",
+      "id": "gsT6Pk87Clw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
