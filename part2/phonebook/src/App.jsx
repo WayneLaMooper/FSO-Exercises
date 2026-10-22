@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import Person from './components/Person'
 import servicePersons from './services/persons'
 
 const Header = ({text}) => <h2>{text}</h2>
@@ -50,14 +51,32 @@ const Form = ({persons, setPersons}) => {
   )
 }
 
-const Persons = ({persons, newFilter}) =>
-  <div>{
-    persons.filter(
-        (person) => person.name.toLowerCase().includes(newFilter.toLowerCase())
-      ).map(
-        (person) => <div key={person.id}>{person.name} {person.number}</div>
-      )}
-  </div>
+const Persons = ({persons, setPersons, newFilter}) => {
+  const removePerson = (person) => {
+    if (window.confirm(`Delete ${person.name}?`)) {
+    servicePersons
+      .remove(person.id)
+      .then(()=>{
+        setPersons(persons.filter(notGone => notGone.id !== person.id))
+      })
+    }
+  }
+
+  return (
+    <div>{
+      persons.filter(
+          (person) => person.name.toLowerCase().includes(newFilter.toLowerCase())
+        ).map(
+          (person) =>
+            <div key={person.id}>
+              <Person person={person}/> 
+              <button onClick={()=>removePerson(person)}>
+                delete
+              </button>
+            </div>
+        )}
+    </div>
+)}
 
 const App = () => {
   const [persons, setPersons] = useState([]) 
@@ -82,7 +101,7 @@ const App = () => {
       <Header text='add a new'/>
       <Form persons={persons} setPersons={setPersons}/>
       <Header text='Numbers'/>
-      <Persons persons={persons} newFilter={newFilter}/>
+      <Persons persons={persons} setPersons={setPersons} newFilter={newFilter}/>
     </div>
   )
 }
