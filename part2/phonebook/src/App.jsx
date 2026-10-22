@@ -20,9 +20,13 @@ const Form = ({persons, setPersons}) => {
       alert(`${newName} is already added to phonebook`)
     }
     else {
-      setPersons(persons.concat({ name: newName, number: newNumber}))
-      setNewName('')
-      setNewNumber('')
+      axios
+        .post('http://localhost:3001/persons', { name: newName, number: newNumber})
+        .then(response => {
+          setPersons(persons.concat(response.data))
+          setNewName('')
+          setNewNumber('')
+        })
     }
   }
 
@@ -50,7 +54,7 @@ const Persons = ({persons, newFilter}) =>
     persons.filter(
         (person) => person.name.toLowerCase().includes(newFilter.toLowerCase())
       ).map(
-        (person) => <div key={person.name}>{person.name} {person.number}</div>
+        (person) => <div key={person.id}>{person.name} {person.number}</div>
       )}
   </div>
 
