@@ -16,9 +16,21 @@ const Form = ({persons, setPersons}) => {
 
   const addName = (event) => {
     event.preventDefault()
-
     if (persons.find((person) => person.name === newName)) {
-      alert(`${newName} is already added to phonebook`)
+      if (window.confirm(`${newName} is already added to phonebook, replace the old number with a new one?`)) {
+            const updatePerson = {...persons.find((person) => person.name === newName),
+              number: newNumber}
+            
+            console.log(updatePerson)
+            servicePersons
+              .update(updatePerson)
+              .then((response) => {
+                setPersons(persons.map((person) => person.id === response.id ? response : person))
+                setNewName('')
+                setNewNumber('')
+              })
+          }
+      
     }
     else {
       const newPerson = { name: newName, number: newNumber}
