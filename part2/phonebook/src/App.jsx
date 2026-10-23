@@ -11,7 +11,7 @@ const Input = ({text, value, onChange}) => (
   </div>
 )
 
-const Form = ({persons, setPersons, setAddMessage}) => {
+const Form = ({persons, setPersons, setAddMessage, setColor}) => {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
 
@@ -22,14 +22,22 @@ const Form = ({persons, setPersons, setAddMessage}) => {
             const updatePerson = {...persons.find((person) => person.name === newName),
               number: newNumber}
             
-            console.log(updatePerson)
             servicePersons
               .update(updatePerson)
               .then((response) => {
                 setPersons(persons.map((person) => person.id === response.id ? response : person))
                 setNewName('')
                 setNewNumber('')
+                setColor('green')
                 setAddMessage(`Updated ${response.name}'s number to ${response.number}`)
+                setTimeout(()=>setAddMessage(null), 5000)
+              })
+              .catch(error => {
+                setPersons(persons.filter((person) => person.id !== updatePerson.id))
+                setNewName('')
+                setNewNumber('')
+                setColor('red')
+                setAddMessage(`Information of ${updatePerson.name} has already been removed from server`)
                 setTimeout(()=>setAddMessage(null), 5000)
               })
           }
@@ -43,6 +51,7 @@ const Form = ({persons, setPersons, setAddMessage}) => {
           setPersons(persons.concat(response))
           setNewName('')
           setNewNumber('')
+          setColor('green')
           setAddMessage(`Added ${response.name}`)
           setTimeout(()=>setAddMessage(null), 5000)
         })
@@ -99,6 +108,7 @@ const App = () => {
   const [persons, setPersons] = useState([]) 
   const [newFilter, setNewFilter] = useState('')
   const [addMessage, setAddMessage] = useState(null)
+  const [color, setColor] = useState(null)
 
   useEffect(() => {
     servicePersons
@@ -115,10 +125,10 @@ const App = () => {
   return (
     <div>
       <Header text='Phonebook'/>
-      <Notification message={addMessage}/>
+      <Notification message={addMessage} color={color}/>
       <Input text='filter shown with' value={newFilter} onChange={handleFilterChange}/>
       <Header text='add a new'/>
-      <Form persons={persons} setPersons={setPersons} setAddMessage={setAddMessage}/>
+      <Form persons={persons} setPersons={setPersons} setAddMessage={setAddMessage} setColor={setColor}/>
       <Header text='Numbers'/>
       <Persons persons={persons} setPersons={setPersons} newFilter={newFilter}/>
     </div>

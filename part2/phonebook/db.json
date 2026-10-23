@@ -1,34 +1,9 @@
 {
   "persons": [
     {
-      "name": "Mooper Cat",
-      "number": "333-111-333",
-      "id": "dGtkB1--5Ag"
-    },
-    {
-      "name": "test wow",
-      "number": "132-423-523",
-      "id": "gsT6Pk87Clw"
-    },
-    {
-      "name": "Meowper",
-      "number": "123-123-123",
-      "id": "ZvMoP7ds40s"
-    },
-    {
-      "name": "meow",
-      "number": "123-123-111",
-      "id": "IpQvK-sJAJw"
-    },
-    {
-      "name": "moogle",
-      "number": "23-213-312",
-      "id": "k8i4bQzVQrA"
-    },
-    {
-      "name": "new",
-      "number": "132-231-3213",
-      "id": "_vcwC9quAfo"
+      "name": "k",
+      "number": "111",
+      "id": "7te3oFE8Y-A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
