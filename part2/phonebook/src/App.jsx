@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Person from './components/Person'
+import Notification from './components/Notification'
 import servicePersons from './services/persons'
 
 const Header = ({text}) => <h2>{text}</h2>
@@ -10,7 +11,7 @@ const Input = ({text, value, onChange}) => (
   </div>
 )
 
-const Form = ({persons, setPersons}) => {
+const Form = ({persons, setPersons, setAddMessage}) => {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
 
@@ -28,6 +29,8 @@ const Form = ({persons, setPersons}) => {
                 setPersons(persons.map((person) => person.id === response.id ? response : person))
                 setNewName('')
                 setNewNumber('')
+                setAddMessage(`Updated ${response.name}'s number to ${response.number}`)
+                setTimeout(()=>setAddMessage(null), 5000)
               })
           }
       
@@ -40,6 +43,8 @@ const Form = ({persons, setPersons}) => {
           setPersons(persons.concat(response))
           setNewName('')
           setNewNumber('')
+          setAddMessage(`Added ${response.name}`)
+          setTimeout(()=>setAddMessage(null), 5000)
         })
     }
   }
@@ -93,6 +98,7 @@ const Persons = ({persons, setPersons, newFilter}) => {
 const App = () => {
   const [persons, setPersons] = useState([]) 
   const [newFilter, setNewFilter] = useState('')
+  const [addMessage, setAddMessage] = useState(null)
 
   useEffect(() => {
     servicePersons
@@ -109,9 +115,10 @@ const App = () => {
   return (
     <div>
       <Header text='Phonebook'/>
+      <Notification message={addMessage}/>
       <Input text='filter shown with' value={newFilter} onChange={handleFilterChange}/>
       <Header text='add a new'/>
-      <Form persons={persons} setPersons={setPersons}/>
+      <Form persons={persons} setPersons={setPersons} setAddMessage={setAddMessage}/>
       <Header text='Numbers'/>
       <Persons persons={persons} setPersons={setPersons} newFilter={newFilter}/>
     </div>
