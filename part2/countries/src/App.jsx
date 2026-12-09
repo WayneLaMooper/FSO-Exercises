@@ -1,11 +1,17 @@
 import { useState, useEffect } from "react"
 import serviceCountries from './services/countries'
 
-const Countries = ({countries}) => (
+const Countries = ({countries, setCountries}) => (
   <>
     {countries.length === 1 
     ? <CountryInfo country={countries[0]}/>
-    :countries.map((country) => <div key={country.name.official}>{country.name.common}</div>)}
+    :countries.map((country) => 
+      <div key={country.name.official}>
+        {country.name.common}
+        <button onClick={()=>setCountries([country])}>
+          Show
+        </button>
+      </div>)}
   </>
 )
 
@@ -50,7 +56,7 @@ const App = () => {
       {
         countries.length > 10
         ? <p>Too many matches, specify another filter</p>
-        : <Countries countries={countries}/>
+        : <Countries countries={countries} setCountries={setCountries}/>
       }
     </div>
   )
