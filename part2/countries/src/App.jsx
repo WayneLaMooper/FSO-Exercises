@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import serviceCountries from './services/countries'
+import serviceWeather from './services/weather'
 
 const Countries = ({countries, setCountries}) => (
   <>
@@ -15,18 +16,43 @@ const Countries = ({countries, setCountries}) => (
   </>
 )
 
-const CountryInfo = ({country}) => (
-  <>
-    <h1>{country.name.common}</h1>
-    <div>Capital {country.capital}</div>
-    <div>Area {country.area}</div>
-    <h2>Languages</h2>
-    <ul>
-      {Object.values(country.languages).map((language) => <li key={language}>{language}</li>)}
-    </ul>
-    <img src={country.flags.png} alt={country.flags.alt} />
-  </>
-)
+const CountryInfo = ({country}) => {
+  const [weather, setWeather] = useState(null)
+
+  useEffect(()=>{
+    serviceWeather
+    .getWeather(country.capitalInfo.latlng)
+    .then(weatherInfo => {
+      console.log(weatherInfo)
+      setWeather(weatherInfo)
+    })}, [country])
+  
+  return (
+    <>
+      <h1>{country.name.common}</h1>
+      <div>Capital {country.capital}</div>
+      <div>Area {country.area}</div>
+      <h2>Languages</h2>
+      <ul>
+        {Object.values(country.languages).map((language) => <li key={language}>{language}</li>)}
+      </ul>
+      <img src={country.flags.png} alt={country.flags.alt} />
+      <h2>Weather in {country.capital}</h2>
+      {!weather
+        ? null
+        : <>
+            <div>
+              Temperature {weather.main.temp} Celsius
+            </div>
+            <img src={`https://openweathermap.org/payload/api/media/file/${weather.weather[0].icon}.png`}/>
+            <div>
+              Wind {weather.wind.speed} m/s
+            </div>
+          </>
+      }
+    </>
+  )
+}
 
 const App = () => {
   const [countrySearch, setCountrySearch] = useState('')
