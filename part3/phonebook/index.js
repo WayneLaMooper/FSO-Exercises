@@ -50,7 +50,22 @@ app.get("/api/persons/:id", (request, response) => {
 app.delete("/api/persons/:id", (request, response) => {
   notes = notes.filter((n) => n.id !== request.params.id);
 
-  return response.status(204).end();
+  response.status(204).end();
+});
+
+app.post("/api/persons", (request, response) => {
+  const newId = String(Math.round(Math.random() * 10000));
+  const body = request.body;
+
+  const newNote = {
+    id: newId,
+    name: body.name,
+    number: body.number,
+  };
+
+  notes = notes.concat(newNote);
+
+  response.json(newNote);
 });
 
 const PORT = 3001;
