@@ -26,6 +26,13 @@ const notes = [
   },
 ];
 
+app.get("/info", (request, response) => {
+  const now = new Date();
+  response.send(`
+    <p>Phonebook has info for ${notes.length} people</p>
+    <p>${now}</p>`);
+});
+
 app.get("/api/persons", (request, response) => {
   response.json(notes);
 });
