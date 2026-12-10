@@ -3,7 +3,7 @@ const app = express();
 
 app.use(express.json());
 
-const notes = [
+let notes = [
   {
     id: "1",
     name: "Arto Hellas",
@@ -45,6 +45,12 @@ app.get("/api/persons/:id", (request, response) => {
   } else {
     response.json(note);
   }
+});
+
+app.delete("/api/persons/:id", (request, response) => {
+  notes = notes.filter((n) => n.id !== request.params.id);
+
+  return response.status(204).end();
 });
 
 const PORT = 3001;
