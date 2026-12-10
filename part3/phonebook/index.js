@@ -57,6 +57,16 @@ app.post("/api/persons", (request, response) => {
   const newId = String(Math.round(Math.random() * 10000));
   const body = request.body;
 
+  if (!body.name || !body.number) {
+    return response.status(400).json({
+      error: "Missing name or number",
+    });
+  } else if (notes.find((n) => n.name === body.name)) {
+    return response.status(409).json({
+      error: "Name already exists",
+    });
+  }
+
   const newNote = {
     id: newId,
     name: body.name,
