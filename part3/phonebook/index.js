@@ -1,5 +1,7 @@
+require("dotenv").config();
 const express = require("express");
 const morgan = require("morgan");
+const Person = require("./models/person");
 
 const app = express();
 
@@ -41,23 +43,27 @@ let notes = [
 
 app.get("/info", (request, response) => {
   const now = new Date();
-  response.send(`
-    <p>Phonebook has info for ${notes.length} people</p>
-    <p>${now}</p>`);
+  Person.find({}).then((people) => {
+    response.send(`
+      <p>Phonebook has info for ${people.length} people</p>
+      <p>${now}</p>`);
+  });
 });
 
 app.get("/api/persons", (request, response) => {
-  response.json(notes);
+  Person.find({}).then((people) => {
+    response.json(people);
+  });
 });
 
 app.get("/api/persons/:id", (request, response) => {
-  const note = notes.find((n) => n.id === request.params.id);
-
-  if (!note) {
-    return response.status(404).end();
-  } else {
-    response.json(note);
-  }
+  Person.findById(request.params.id).then((person) => {
+    if (!person) {
+      return response.status(404).end();
+    } else {
+      response.json(person);
+    }
+  });
 });
 
 app.delete("/api/persons/:id", (request, response) => {
@@ -67,31 +73,25 @@ app.delete("/api/persons/:id", (request, response) => {
 });
 
 app.post("/api/persons", (request, response) => {
-  const newId = String(Math.round(Math.random() * 10000));
   const body = request.body;
 
   if (!body.name || !body.number) {
     return response.status(400).json({
       error: "Missing name or number",
     });
-  } else if (notes.find((n) => n.name === body.name)) {
-    return response.status(409).json({
-      error: "Name already exists",
-    });
   }
 
-  const newNote = {
-    id: newId,
+  const person = new Person({
     name: body.name,
     number: body.number,
-  };
+  });
 
-  notes = notes.concat(newNote);
-
-  response.json(newNote);
+  person.save().then((savedPerson) => {
+    response.json(savedPerson);
+  });
 });
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
