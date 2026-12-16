@@ -54,6 +54,9 @@ const Form = ({persons, setPersons, setAddMessage, setColor}) => {
           setColor('green')
           setAddMessage(`Added ${response.name}`)
           setTimeout(()=>setAddMessage(null), 5000)
+        }).catch(error => {
+          setColor('red')
+          setAddMessage(error.response.data.error)
         })
     }
   }
