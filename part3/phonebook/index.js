@@ -8,7 +8,7 @@ const app = express();
 app.use(express.static("dist"));
 app.use(express.json());
 
-morgan.token("content", (request, response) => {
+morgan.token("content", (request) => {
   return JSON.stringify(request.body);
 });
 
@@ -47,7 +47,7 @@ app.get("/api/persons/:id", (request, response, next) => {
 
 app.delete("/api/persons/:id", (request, response, next) => {
   Person.findByIdAndDelete(request.params.id)
-    .then((result) => {
+    .then(() => {
       response.status(204).end();
     })
     .catch((error) => next(error));

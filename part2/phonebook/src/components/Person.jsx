@@ -1,5 +1,7 @@
-const Person = ({person}) => (
-    <>{person.name} {person.number}</>
-)
+const Person = ({ person }) => (
+  <>
+    {person.name} {person.number}
+  </>
+);
 
-export default Person
+export default Person;
