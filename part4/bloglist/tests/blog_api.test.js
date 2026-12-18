@@ -20,6 +20,13 @@ test('blogs are returned as json', async () => {
         .expect('Content-Type', /application\/json/)
 })
 
+test('blogs use id instead of _id', async () => {
+    const response = await api.get('/api/blogs')
+    const blog = response.body[0]
+
+    assert.ok(blog.id)
+})
+
 after(async () => {
     await mongoose.connection.close()
 })
