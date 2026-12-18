@@ -117,3 +117,58 @@ describe('favoriteBlog', () => {
         assert.deepStrictEqual(result, favorite)
     })
 })
+
+describe('mostBlogs', () => {
+    test('of empty list is null', () => {
+        const result = listHelper.mostBlogs(empty_blogs)
+        assert.strictEqual(result, null)
+    })
+
+    test('when list has only one blog, is author with one blog', () => {
+        const author = {
+            author: 'Edsger W. Dijkstra',
+            blogs: 1
+        }
+
+        const result = listHelper.mostBlogs(listWithOneBlog)
+        assert.deepStrictEqual(result, author)
+    })
+
+    test('of a bigger list has correct author with most blogs', () => {
+        const author = {
+            author: 'Robert C. Martin',
+            blogs: 3
+        }
+
+        const result = listHelper.mostBlogs(blogs)
+        assert.deepStrictEqual(result, author)
+    })
+})
+
+describe('mostLikes', () => {
+    
+    test('of empty blog list return null', () => {
+        const result = listHelper.mostLikes(empty_blogs)
+        assert.strictEqual(result, null)
+    })
+
+    test('when there is one blog, the author and likes are the same', () => {
+        const author = {
+            author: 'Edsger W. Dijkstra',
+            likes: 5
+        }
+
+        const result = listHelper.mostLikes(listWithOneBlog)
+        assert.deepStrictEqual(result, author)
+    })
+
+    test('of bigger list has correct author with most likes', () => {
+        const author = {
+            author: 'Edsger W. Dijkstra',
+            likes: 17
+        }
+
+        const result = listHelper.mostLikes(blogs)
+        assert.deepStrictEqual(result, author)
+    })
+})
