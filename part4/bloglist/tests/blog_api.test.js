@@ -56,6 +56,7 @@ test('when likes are not defined, default value is 0', async () => {
 
     const response = await api
         .post('/api/blogs')
+        .send(blog)
 
     assert.strictEqual(response.body.likes, 0)
 })
