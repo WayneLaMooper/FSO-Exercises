@@ -47,6 +47,19 @@ test('new blogs are successfully created', async () => {
     assert.deepStrictEqual(postResponse.body, getResponse.body[helper.initialBlogs.length])
 })
 
+test('when likes are not defined, default value is 0', async () => {
+    const blog = {
+        title: "Test No Likes",
+        author: "Test Author",
+        url: "https://testblog.com/",
+    }
+
+    const response = await api
+        .post('/api/blogs')
+
+    assert.strictEqual(response.body.likes, 0)
+})
+
 after(async () => {
     await mongoose.connection.close()
 })
