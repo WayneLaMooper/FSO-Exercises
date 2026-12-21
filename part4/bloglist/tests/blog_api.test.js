@@ -27,6 +27,26 @@ test('blogs use id instead of _id', async () => {
     assert.ok(blog.id)
 })
 
+test('new blogs are successfully created', async () => {
+    const blog = {
+        title: "Test Blog",
+        author: "Test Author",
+        url: "https://testblog.com/",
+        likes: 9,
+    }
+
+    const postResponse = await api
+        .post('/api/blogs')
+        .send(blog)
+        .expect(201)
+        .expect('Content-Type', /application\/json/)
+
+    const getResponse = await api.get(`/api/blogs/`)
+
+    assert.strictEqual(getResponse.body.length, helper.initialBlogs.length + 1)
+    assert.deepStrictEqual(postResponse.body, getResponse.body[helper.initialBlogs.length])
+})
+
 after(async () => {
     await mongoose.connection.close()
 })
