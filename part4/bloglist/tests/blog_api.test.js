@@ -61,6 +61,28 @@ test('when likes are not defined, default value is 0', async () => {
     assert.strictEqual(response.body.likes, 0)
 })
 
+test('when title is not defined, return status 400', async () => {
+    const blog = {
+        author: "Test Author",
+        url: "https://testblog.com/",
+    }
+
+    await api.post('/api/blogs')
+        .send(blog)
+        .expect(400)
+})
+
+test('when url is undefined, return status 400', async () => {
+    const blog = {
+        title: "Test No Likes",
+        author: "Test Author",
+    }
+
+    await api.post('/api/blogs')
+        .send(blog)
+        .expect(400)
+})
+
 after(async () => {
     await mongoose.connection.close()
 })
