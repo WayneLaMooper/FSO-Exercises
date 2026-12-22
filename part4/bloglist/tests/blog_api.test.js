@@ -93,6 +93,23 @@ test('when deleting a blog post, returns status 204', async () => {
     assert.strictEqual(getResponse.body.length + 1, helper.initialBlogs.length)
 })
 
+test('when updating likes, return status 200', async () => {
+    const blog = {
+        id: "5a422aa71b54a676234d17f8",
+        title: "Go To Statement Considered Harmful",
+        author: "Edsger W. Dijkstra",
+        url: "http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html",
+        likes: 7,
+    }
+
+    const response = await api.put(`/api/blogs/${blog.id}`)
+                        .send(blog)
+                        .expect(200)
+
+    assert.deepStrictEqual(response.body, blog)
+    
+})
+
 after(async () => {
     await mongoose.connection.close()
 })
