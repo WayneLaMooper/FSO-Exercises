@@ -83,6 +83,16 @@ test('when url is undefined, return status 400', async () => {
         .expect(400)
 })
 
+test('when deleting a blog post, returns status 204', async () => {
+    const id = helper.initialBlogs[0]._id
+    await api.delete(`/api/blogs/${id}`)
+            .expect(204)
+
+    const getResponse = await api.get('/api/blogs')
+
+    assert.strictEqual(getResponse.body.length + 1, helper.initialBlogs.length)
+})
+
 after(async () => {
     await mongoose.connection.close()
 })
